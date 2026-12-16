@@ -5,7 +5,7 @@
 const CONFIG = {
   nama: "Sayang",
   pengirim: "Aku",
-  sandi: "2208",
+  sandi: "0519",
   tanggalTeks: "💙 19 Desember 💙",
 
   foto: [
