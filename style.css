@@ -1,3 +1,4 @@
+
 :root{--bg:#020817;--blue:#2f8cff;--cyan:#62e0ff;--soft:#bcd8ff;--card:rgba(20,50,110,.28);--line:rgba(98,190,255,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#020817}
@@ -28,13 +29,68 @@ button{font:inherit;cursor:pointer;color:#fff;border:0}
 .counter div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:70px}
 .counter b{display:block;font-size:1.4rem;color:var(--cyan)}
 .counter span{font-size:.7rem;color:var(--soft)}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:100%;max-width:860px}
-@media(min-width:720px){.gallery{grid-template-columns:repeat(4,1fr)}}
-.polaroid{background:#f4f8ff;color:#10214a;padding:8px 8px 10px;border-radius:6px;transform:rotate(var(--r));box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 22px rgba(47,140,255,.3);cursor:pointer;transition:.3s;position:relative}
-.polaroid::before{content:'💙';position:absolute;top:-14px;right:-8px;font-size:1.6rem}
-.polaroid:hover{transform:rotate(0) scale(1.07);z-index:2}
-.foto{aspect-ratio:3/4;background:linear-gradient(160deg,#12398a,#4fb8ff) center/cover;display:flex;align-items:center;justify-content:center;font-size:2.4rem;border-radius:3px}
-.polaroid p{font-family:'Great Vibes',cursive;font-size:1.35rem;margin-top:6px}
+
+/* GALERI FOTO - FRAME MENYESUAIKAN FOTO */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  width:100%;
+  max-width:860px;
+  align-items:start;
+}
+@media(min-width:720px){
+  .gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.polaroid{
+  background:#f4f8ff;
+  color:#10214a;
+  padding:8px 8px 10px;
+  border-radius:6px;
+  transform:rotate(var(--r));
+  box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 22px rgba(47,140,255,.3);
+  cursor:pointer;
+  transition:.3s;
+  position:relative;
+  height:auto;
+  align-self:start;
+}
+.polaroid::before{
+  content:'💙';
+  position:absolute;
+  top:-14px;
+  right:-8px;
+  font-size:1.6rem;
+  z-index:2;
+}
+.polaroid:hover{
+  transform:rotate(0) scale(1.07);
+  z-index:2;
+}
+.foto{
+  width:100%;
+  height:auto;
+  aspect-ratio:auto;
+  background:linear-gradient(160deg,#12398a,#4fb8ff) center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2.4rem;
+  border-radius:3px;
+  overflow:hidden;
+}
+.foto img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  border-radius:3px;
+}
+.polaroid p{
+  font-family:'Great Vibes',cursive;
+  font-size:1.35rem;
+  margin-top:6px;
+}
 #lightbox{position:fixed;inset:0;z-index:20;background:rgba(0,5,20,.93);display:none;align-items:center;justify-content:center;padding:20px}
 #lightbox img{max-width:100%;max-height:90vh;border-radius:12px;box-shadow:0 0 50px var(--blue)}
 .video-box{width:100%;max-width:640px;padding:10px}
