@@ -1,4 +1,8 @@
 
+/* =======================================================
+   UBAH BAGIAN INI SAJA
+   ======================================================= */
+
 const CONFIG = {
   nama: "Sayang",
   pengirim: "Aku",
@@ -29,8 +33,9 @@ Selamat ulang tahun, cintaku! 💙`,
   ]
 };
 
-const $ = s => document.querySelector(s);
+/* ======================================================= */
 
+const $ = s => document.querySelector(s);
 const audio = $('#audio');
 const video = $('#video');
 const music = $('#music');
@@ -39,6 +44,7 @@ document.querySelectorAll('[data-c]').forEach(el => {
   el.textContent = CONFIG[el.dataset.c];
 });
 
+// Musik
 function mainkan() {
   audio.play().then(() => music.classList.add('on')).catch(() => {});
 }
@@ -62,6 +68,7 @@ video.onpause = video.onended = () => {
   lanjutMusik = false;
 };
 
+// Pindah halaman
 function buka(id) {
   video.pause();
 
@@ -81,7 +88,7 @@ document.querySelectorAll('[data-go]').forEach(b => {
   b.onclick = () => buka(b.dataset.go);
 });
 
-// LOGIN
+// Login
 $('#loginForm').onsubmit = e => {
   e.preventDefault();
 
@@ -104,30 +111,30 @@ $('#loginForm').onsubmit = e => {
   f.classList.add('goyang');
 };
 
-// PENGHITUNG HARI
+// Penghitung hari
 function hitung() {
   let t = Math.max(
     0,
     Math.floor((Date.now() - new Date(CONFIG.jadian)) / 1000)
   );
 
-  $('#d').textContent = Math.floor(t / 86400);
-  $('#h').textContent = Math.floor(t / 3600) % 24;
-  $('#m').textContent = Math.floor(t / 60) % 60;
-  $('#s').textContent = t % 60;
+  $('#d').textContent = Math.floor(t/86400);
+  $('#h').textContent = Math.floor(t/3600)%24;
+  $('#m').textContent = Math.floor(t/60)%60;
+  $('#s').textContent = t%60;
 }
 
 hitung();
 setInterval(hitung, 1000);
 
-// GALERI FOTO
+// Galeri foto
 CONFIG.foto.forEach(([file, judul], i) => {
   const el = document.createElement('div');
 
   el.className = 'polaroid';
-  el.style.setProperty('--r', (i % 2 ? 3 : -3) + 'deg');
-
+  el.style.setProperty('--r', (i%2 ? 3 : -3) + 'deg');
   el.innerHTML = '<div class="foto">📷</div><p></p>';
+
   el.querySelector('p').textContent = judul;
 
   const img = new Image();
@@ -152,7 +159,7 @@ $('#lightbox').onclick = e => {
   e.currentTarget.style.display = 'none';
 };
 
-// SURAT
+// Surat mengetik
 $('#envelope').onclick = e => {
   e.currentTarget.style.display = 'none';
   $('#letter').style.display = 'block';
@@ -165,12 +172,13 @@ $('#envelope').onclick = e => {
 
     if (i >= huruf.length) {
       clearInterval(t);
-      $('#sign').textContent = 'Selamanya milikmu, ' + CONFIG.pengirim;
+      $('#sign').textContent =
+        'Selamanya milikmu, ' + CONFIG.pengirim;
     }
   }, 35);
 };
 
-// KUE ULANG TAHUN
+// Kue ulang tahun
 let pesta;
 
 $('#blow').onclick = () => {
@@ -194,7 +202,7 @@ function resetKue() {
   $('#toast').textContent = '';
 }
 
-// PESAN IKON
+// Tombol pesan kecil
 CONFIG.pesanIkon.forEach(([ikon, judul, pesan]) => {
   const b = document.createElement('button');
 
@@ -209,7 +217,7 @@ CONFIG.pesanIkon.forEach(([ikon, judul, pesan]) => {
   $('#icons').appendChild(b);
 });
 
-// ANIMASI LATAR
+// Animasi latar, confetti, kembang api
 const bg = $('#bgCanvas');
 const fx = $('#fxCanvas');
 
@@ -226,7 +234,7 @@ function ukuran() {
 ukuran();
 addEventListener('resize', ukuran);
 
-const acak = (a,b) => a + Math.random() * (b-a);
+const acak = (a,b) => a + Math.random()*(b-a);
 
 const hati = Array.from({length:34}, () => ({
   x: Math.random(),
@@ -289,16 +297,17 @@ function confetti(n) {
 }
 
 function kembangApi() {
-  const x = acak(.1,.9) * fx.width;
-  const y = acak(.08,.45) * fx.height;
-  const w = Math.random() < .5 ? '#62e0ff' : '#a9c4ff';
+  const x = acak(.1,.9)*fx.width;
+  const y = acak(.08,.45)*fx.height;
+  const w = Math.random()<.5 ? '#62e0ff' : '#a9c4ff';
 
   for (let i=0; i<60; i++) {
-    const a = i/60 * Math.PI * 2;
+    const a = i/60*Math.PI*2;
     const v = acak(1,4.5);
 
     partikel.push({
-      x, y,
+      x,
+      y,
       vx: Math.cos(a)*v,
       vy: Math.sin(a)*v,
       g: .04,
@@ -329,7 +338,7 @@ function loop(t) {
   c.clearRect(0,0,fx.width,fx.height);
 
   bintang.forEach(b => {
-    bx.globalAlpha = .35 + .35 * Math.sin(t/600+b.f);
+    bx.globalAlpha = .35 + .35*Math.sin(t/600+b.f);
     bx.fillStyle = '#cfe8ff';
     bx.beginPath();
     bx.arc(b.x*bg.width,b.y*bg.height,b.r,0,7);
