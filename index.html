@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,13 +8,14 @@
 <title>Sebuah Kejutan Untukmu</title>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-
 </head>
+
 <body>
 <canvas id="bgCanvas"></canvas>
 <canvas id="fxCanvas"></canvas>
-<button id="music" aria-label="Putar atau jeda musik">🎵</button>
-<audio id="audio" src="musik.mp3" loop preload="none"></audio>
+
+<!-- PEMUTAR MUSIK YOUTUBE -->
+<div id="youtubePlayer" style="position:fixed;left:-9999px;width:1px;height:1px;"></div>
 
 <!-- 1. LOGIN -->
 <section class="page active" id="p1">
@@ -26,7 +28,7 @@
     <button class="btn" type="submit">Buka Kejutan 🎁</button>
     <p id="err"></p>
   </form>
- <p class="sub">A little piece of my heart, just for you. ♡</p>
+  <p class="sub">A little piece of my heart, just for you. ♡</p>
 </section>
 
 <!-- 2. UCAPAN -->
@@ -51,7 +53,9 @@
 <section class="page" id="p4">
   <h2>💙 Video Spesial Kita 💙</h2>
   <p class="sub">Siapkan hati dulu ya...</p>
-  <div class="card video-box" style="max-width:640px"><video id="video" src="video.mp4" controls playsinline preload="metadata"></video></div>
+  <div class="card video-box" style="max-width:640px">
+    <video id="video" src="video.mp4" controls playsinline preload="metadata"></video>
+  </div>
   <button class="btn" data-go="p5">Ada Surat Untukmu 💌</button>
 </section>
 
@@ -60,7 +64,10 @@
   <h2>Surat dari <span data-c="pengirim"></span></h2>
   <p class="sub">Ditulis dengan sepenuh hati</p>
   <button class="envelope" id="envelope" aria-label="Buka surat">💌</button>
-  <div class="card" id="letter"><div id="typed"></div><div id="sign"></div></div>
+  <div class="card" id="letter">
+    <div id="typed"></div>
+    <div id="sign"></div>
+  </div>
   <button class="btn" data-go="p6">Kejutan Terakhir 🎂</button>
 </section>
 
@@ -69,7 +76,9 @@
   <h1>Happy Birthday,</h1>
   <span class="script" data-c="nama"></span>
   <div class="cake" id="cake">
-    <div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div>
+    <div class="layer l1"></div>
+    <div class="layer l2"></div>
+    <div class="layer l3"></div>
     <div class="candle"><div class="flame"></div></div>
   </div>
   <button class="btn" id="blow">Buat permohonan, lalu tiup lilinnya 🌬️</button>
@@ -81,7 +90,9 @@
   </div>
 </section>
 
-<div id="lightbox"><img alt="Foto kenangan"></div>
+<div id="lightbox">
+  <img alt="Foto kenangan">
+</div>
 
 <script src="script.js"></script>
 </body>
