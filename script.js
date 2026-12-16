@@ -5,7 +5,7 @@ const CONFIG = {
   nama: "Sayang",                  // nama yang ulang tahun (juga dipakai untuk login)
   pengirim: "Aku",                 // nama kamu
   sandi: "2208",                   // kata sandi, misal tanggal lahirnya
-  tanggalTeks: "💙 22 Agustus 💙",
+  tanggalTeks: "💙 19 Desember 💙",
   foto: [
     ["foto1.jpg", "Senyum Kita"],
     ["foto2.jpg", "Momen Favorit"],
