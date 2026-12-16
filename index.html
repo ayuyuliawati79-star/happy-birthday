@@ -3,152 +3,117 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Favorite Person ♡</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sebuah Kejutan Untukmu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- SLIDE 1: OPENING -->
-<div class="slide active">
-  <div class="card">
-    <div style="font-size:60px">🎀🧸🦋</div>
-    <h1>Hey, Birthday Boy!</h1>
-    <p>A little surprise made with lots of love, just for you.</p>
-    <button onclick="nextSlide()">Open Your Gift 💌</button>
+<canvas id="bgCanvas"></canvas>
+<canvas id="fxCanvas"></canvas>
+
+<button id="music">🎵</button>
+<audio id="audio" src="musik.mp3" loop></audio>
+
+<section class="page active" id="p1">
+  <div class="lock">🔐</div>
+  <h1>Access Our World</h1>
+  <p class="sub">Tempat spesial, khusus untukmu 💙</p>
+
+  <form class="card" id="loginForm">
+    <input id="user" placeholder="Nama kamu" required>
+    <input id="pass" type="password" placeholder="Kata sandi rahasia" required>
+    <button class="btn" type="submit">Buka Kejutan 🎁</button>
+    <p id="err"></p>
+  </form>
+
+  <p class="sub">Dibuat dengan cinta oleh <span data-c="pengirim"></span> 💙</p>
+</section>
+
+<section class="page" id="p2">
+  <h1>Happy</h1>
+  <span class="script">Birthday</span>
+  <h1><span data-c="nama"></span> 💙</h1>
+
+  <p class="sub" data-c="tanggalTeks"></p>
+  <p class="sub">Hari ini semua tentang kamu, dan semua bahagia yang kamu bawa ke hidupku setiap hari.</p>
+  <p class="sub">Kita sudah bersama selama</p>
+
+  <div class="counter">
+    <div><b id="d">0</b><span>Hari</span></div>
+    <div><b id="h">0</b><span>Jam</span></div>
+    <div><b id="m">0</b><span>Menit</span></div>
+    <div><b id="s">0</b><span>Detik</span></div>
   </div>
-</div>
 
-<!-- SLIDE 2: BIRTHDAY -->
-<div class="slide">
-  <div class="card">
-    <div style="font-size:60px">🎂🎈</div>
-    <h1>Happy Birthday!</h1>
-    <h2>My Favorite Person 🤍</h2>
-    <p>Hari ini adalah hari spesial seseorang yang sangat berarti dalam hidupku.</p>
-    <button onclick="nextSlide()">Next Surprise ♡</button>
+  <button class="btn" data-go="p3">Buka Kenangan 💌</button>
+</section>
+
+<section class="page" id="p3">
+  <h2>💙 Kenangan Berharga Kita 💙</h2>
+  <p class="sub">Momen yang sangat berarti (ketuk foto untuk memperbesar)</p>
+  <div class="gallery" id="gallery"></div>
+  <button class="btn" data-go="p4">Putar Video Kita ▶</button>
+</section>
+
+<section class="page" id="p4">
+  <h2>💙 Video Spesial Kita 💙</h2>
+  <p class="sub">Siapkan hati dulu ya...</p>
+
+  <div class="card video-box">
+    <video id="video" src="video.mp4" controls playsinline></video>
   </div>
-</div>
 
-<!-- SLIDE 3: SURAT -->
-<div class="slide">
-  <div class="card">
-    <h2>Dear, My Love 💙</h2>
+  <button class="btn" data-go="p5">Ada Surat Untukmu 💌</button>
+</section>
 
-    <div class="letter">
-      <p>
-      Selamat ulang tahun, sayangku. Terima kasih sudah hadir
-      di hidupku dan menjadi salah satu alasan aku bahagia.
-      Terima kasih juga karena sudah lahir ke dunia ini.
-      Karena kalau kamu nggak ada, aku nggak tahu hidupku
-      akan seperti apa. Mungkin semuanya tetap berjalan
-      seperti biasa, tapi pasti nggak akan sehangat dan
-      senyaman sekarang.
-      </p>
+<section class="page" id="p5">
+  <h2>Surat dari <span data-c="pengirim"></span></h2>
+  <p class="sub">Ditulis dengan sepenuh hati</p>
 
-      <p>
-      Kamu adalah salah satu hal terbaik yang pernah terjadi
-      dalam hidupku, dan aku bersyukur bisa mengenal,
-      mencintai, serta menemani hari-harimu.
-      </p>
+  <button class="envelope" id="envelope">💌</button>
 
-      <p>
-      Di umur yang baru ini, aku berharap semua hal baik
-      selalu datang ke kamu. Semoga kamu selalu sehat,
-      bahagia, dilancarkan rezekinya, dan semua impian kamu
-      satu per satu bisa terwujud.
-      </p>
-
-      <p>
-      Kalau suatu hari dunia terasa berat, jangan lupa
-      kalau kamu punya aku. Aku akan selalu berusaha
-      menjadi tempat pulang, tempat bercerita, dan
-      seseorang yang selalu mendukung kamu.
-      </p>
-
-      <p>
-      Aku mungkin nggak bisa jadi pasangan yang sempurna,
-      tapi aku akan selalu berusaha mencintai kamu dengan
-      tulus dan menemani setiap proses dalam hidup kamu.
-      </p>
-
-      <p>
-      Once again, happy birthday, love. Thank you for
-      being born, thank you for being you, and thank you
-      for being part of my life. I love you more than
-      words can say. Hari ini, besok, dan seterusnya. 🤍
-      </p>
-    </div>
-
-    <button onclick="nextSlide()">Next ♡</button>
+  <div class="card" id="letter">
+    <div id="typed"></div>
+    <div id="sign"></div>
   </div>
-</div>
 
-<!-- SLIDE 4: FOTO -->
-<div class="slide">
-  <div class="card">
-    <h2>Our Little Memories 📸</h2>
-    <p>Beberapa kenangan favoritku bersama kamu.</p>
+  <button class="btn" data-go="p6">Kejutan Terakhir 🎂</button>
+</section>
 
-    <div class="gallery">
-      <div class="frame">
-        <img id="foto1" src="https://placehold.co/300x300/d6e8f9/54749c?text=Our+Photo">
-        <input type="file" accept="image/*" onchange="uploadFoto(event,'foto1')">
-      </div>
+<section class="page" id="p6">
+  <h1>Happy Birthday,</h1>
+  <span class="script" data-c="nama"></span>
 
-      <div class="frame">
-        <img id="foto2" src="https://placehold.co/300x300/dadffa/54749c?text=Sweet+Memory">
-        <input type="file" accept="image/*" onchange="uploadFoto(event,'foto2')">
-      </div>
-
-      <div class="frame">
-        <img id="foto3" src="https://placehold.co/300x300/c9f0ff/54749c?text=Just+Us">
-        <input type="file" accept="image/*" onchange="uploadFoto(event,'foto3')">
-      </div>
-    </div>
-
-    <p>💙 Every picture has a story.</p>
-    <button onclick="nextSlide()">Next Surprise ♡</button>
+  <div class="cake" id="cake">
+    <div class="layer l1"></div>
+    <div class="layer l2"></div>
+    <div class="layer l3"></div>
+    <div class="candle"><div class="flame"></div></div>
   </div>
-</div>
 
-<!-- SLIDE 5: ENDING -->
-<div class="slide">
-  <div class="card">
-    <div style="font-size:65px">💙🦋💙</div>
+  <button class="btn" id="blow">Buat permohonan, lalu tiup lilinnya 🌬️</button>
 
-    <h2>Our Story Continues...</h2>
-
-    <p>
-      No matter how many birthdays pass,
-      I hope I get to celebrate every single one with you.
+  <div class="wish" id="wish">
+    <p class="sub">
+      Semoga semua doamu terkabul. Terima kasih sudah jadi bahagiaku, cintaku, dan segalanya.
+      <br>Selamanya milikmu, <span data-c="pengirim"></span> 💙
     </p>
 
-    <h2>
-      In every lifetime, I hope I still get to meet you
-      and fall in love with you all over again.
-    </h2>
-
-    <p class="final">I Love You, Always and Forever 🤍</p>
-
-    <p>Happy Birthday, Sayangku! 🎂</p>
-
-    <button onclick="goHome()">Replay ♡</button>
+    <div class="icons" id="icons"></div>
+    <p id="toast"></p>
+    <button class="btn" data-go="p2">Ulangi dari awal ↻</button>
   </div>
-</div>
+</section>
 
-<!-- MUSIK -->
-<div class="music-control">
-  <label>
-    🎵 Pilih lagu
-    <input type="file" accept="audio/*" onchange="playMusic(event)" hidden>
-  </label>
+<div id="lightbox">
+  <img alt="Foto kenangan">
 </div>
-
-<audio id="music" loop></audio>
 
 <script src="script.js"></script>
-
 </body>
 </html>
