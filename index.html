@@ -3,56 +3,50 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
 <title>Sebuah Kejutan Untukmu</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
 <canvas id="bgCanvas"></canvas>
 <canvas id="fxCanvas"></canvas>
+<button id="music" aria-label="Putar atau jeda musik">🎵</button>
+<audio id="audio" src="musik.mp3" loop preload="none"></audio>
 
-<button id="music">🎵</button>
-<audio id="audio" src="musik.mp3" loop></audio>
-
+<!-- 1. LOGIN -->
 <section class="page active" id="p1">
   <div class="lock">🔐</div>
   <h1>Access Our World</h1>
   <p class="sub">Tempat spesial, khusus untukmu 💙</p>
-
   <form class="card" id="loginForm">
-    <input id="user" placeholder="Nama kamu" required>
-    <input id="pass" type="password" placeholder="Kata sandi rahasia" required>
+    <input id="user" placeholder="Nama kamu" autocomplete="off" required>
+    <input id="pass" type="password" inputmode="numeric" placeholder="Kata sandi rahasia" required>
     <button class="btn" type="submit">Buka Kejutan 🎁</button>
     <p id="err"></p>
   </form>
-
   <p class="sub">Dibuat dengan cinta oleh <span data-c="pengirim"></span> 💙</p>
 </section>
 
+<!-- 2. UCAPAN -->
 <section class="page" id="p2">
   <h1>Happy</h1>
   <span class="script">Birthday</span>
   <h1><span data-c="nama"></span> 💙</h1>
-
   <p class="sub" data-c="tanggalTeks"></p>
   <p class="sub">Hari ini semua tentang kamu, dan semua bahagia yang kamu bawa ke hidupku setiap hari.</p>
-  <p class="sub">Kita sudah bersama selama</p>
-
+  <p class="sub" style="margin:0">Kita sudah bersama selama</p>
   <div class="counter">
     <div><b id="d">0</b><span>Hari</span></div>
     <div><b id="h">0</b><span>Jam</span></div>
     <div><b id="m">0</b><span>Menit</span></div>
     <div><b id="s">0</b><span>Detik</span></div>
   </div>
-
   <button class="btn" data-go="p3">Buka Kenangan 💌</button>
 </section>
 
+<!-- 3. FOTO -->
 <section class="page" id="p3">
   <h2>💙 Kenangan Berharga Kita 💙</h2>
   <p class="sub">Momen yang sangat berarti (ketuk foto untuk memperbesar)</p>
@@ -60,59 +54,51 @@
   <button class="btn" data-go="p4">Putar Video Kita ▶</button>
 </section>
 
+<!-- 4. VIDEO -->
 <section class="page" id="p4">
   <h2>💙 Video Spesial Kita 💙</h2>
   <p class="sub">Siapkan hati dulu ya...</p>
-
-  <div class="card video-box">
-    <video id="video" src="video.mp4" controls playsinline></video>
+  <div class="card video-box" style="max-width:640px">
+    <video id="video" src="video.mp4" controls playsinline preload="metadata"></video>
   </div>
-
   <button class="btn" data-go="p5">Ada Surat Untukmu 💌</button>
 </section>
 
+<!-- 5. SURAT -->
 <section class="page" id="p5">
   <h2>Surat dari <span data-c="pengirim"></span></h2>
   <p class="sub">Ditulis dengan sepenuh hati</p>
-
-  <button class="envelope" id="envelope">💌</button>
-
+  <button class="envelope" id="envelope" aria-label="Buka surat">💌</button>
   <div class="card" id="letter">
     <div id="typed"></div>
     <div id="sign"></div>
   </div>
-
   <button class="btn" data-go="p6">Kejutan Terakhir 🎂</button>
 </section>
 
+<!-- 6. KUE -->
 <section class="page" id="p6">
   <h1>Happy Birthday,</h1>
   <span class="script" data-c="nama"></span>
-
   <div class="cake" id="cake">
     <div class="layer l1"></div>
     <div class="layer l2"></div>
     <div class="layer l3"></div>
     <div class="candle"><div class="flame"></div></div>
   </div>
-
   <button class="btn" id="blow">Buat permohonan, lalu tiup lilinnya 🌬️</button>
-
   <div class="wish" id="wish">
     <p class="sub">
       Semoga semua doamu terkabul. Terima kasih sudah jadi bahagiaku, cintaku, dan segalanya.
       <br>Selamanya milikmu, <span data-c="pengirim"></span> 💙
     </p>
-
     <div class="icons" id="icons"></div>
     <p id="toast"></p>
     <button class="btn" data-go="p2">Ulangi dari awal ↻</button>
   </div>
 </section>
 
-<div id="lightbox">
-  <img alt="Foto kenangan">
-</div>
+<div id="lightbox"><img alt="Foto kenangan"></div>
 
 <script src="script.js"></script>
 </body>
