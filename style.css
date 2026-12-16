@@ -8,8 +8,8 @@
 body {
   margin: 0;
   font-family: Poppins, sans-serif;
-  background: linear-gradient(135deg,#e0f0ff,#e5e9ff);
-  color: #47617a;
+  background: linear-gradient(135deg, #142B4A, #233D63, #31577B);
+  color: #263D59;
   overflow-x: hidden;
 }
 
@@ -28,29 +28,35 @@ body {
 }
 
 @keyframes fade {
-  from {opacity:0; transform:translateY(20px)}
-  to {opacity:1; transform:translateY(0)}
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .card {
-  background: #fafdff;
-  border: 3px solid white;
+  background: #F7F9FC;
+  border: 2px solid #C5D0DF;
   border-radius: 28px;
   padding: 30px;
   max-width: 750px;
   width: 100%;
-  box-shadow: 0 10px 30px #6b9fd640;
+  box-shadow: 0 10px 35px #08182c80;
 }
 
 h1 {
   font-family: Pacifico, cursive;
-  color: #4a90e2;
+  color: #1D3B60;
   font-size: clamp(35px,8vw,60px);
 }
 
 h2 {
   font-family: Pacifico, cursive;
-  color: #4a90e2;
+  color: #31577B;
   font-size: 30px;
 }
 
@@ -59,18 +65,19 @@ p {
 }
 
 button {
-  border: none;
+  border: 1px solid #A9B9CC;
   border-radius: 30px;
   padding: 13px 25px;
-  background: #5ea3ea;
+  background: #1D3B60;
   color: white;
   font-weight: bold;
   cursor: pointer;
   margin: 10px;
+  transition: .3s;
 }
 
 button:hover {
-  background: #3d85d0;
+  background: #42688F;
   transform: scale(1.04);
 }
 
@@ -89,6 +96,7 @@ button:hover {
   text-align: left;
   line-height: 2;
   font-size: 14px;
+  color: #344C68;
 }
 
 .gallery {
@@ -100,8 +108,9 @@ button:hover {
 .frame {
   background: white;
   padding: 8px;
+  border: 1px solid #C5D0DF;
   border-radius: 12px;
-  box-shadow: 0 5px 15px #8aaed940;
+  box-shadow: 0 5px 15px #142B4A25;
 }
 
 .frame img {
@@ -134,25 +143,73 @@ button:hover {
 
 .final {
   font-family: Pacifico,cursive;
-  color: #4a90e2;
+  color: #31577B;
   font-size: 25px;
 }
 
-.music-control {
+/* MUSIC PLAYER */
+.music-player {
   position: fixed;
-  top: 12px;
-  right: 12px;
-  z-index: 20;
+  top: 15px;
+  right: 15px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #F7F9FC;
+  padding: 10px 15px;
+  border: 2px solid #C5D0DF;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px #08182c50;
 }
 
-.music-control label {
-  background: white;
-  padding: 10px;
-  border-radius: 20px;
-  cursor: pointer;
+.music-icon {
+  font-size: 25px;
+}
+
+.music-info {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-size: 11px;
+  color: #263D59;
+}
+
+.music-info strong {
+  color: #1D3B60;
+}
+
+.music-info span {
+  font-size: 10px;
+}
+
+.music-player button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  background: #1D3B60;
+  color: white;
+  font-size: 15px;
+}
+
+.music-player button:hover {
+  background: #42688F;
 }
 
 @media(max-width:500px) {
-  .card {padding:22px}
-  .gallery {gap:6px}
+  .card {
+    padding: 22px;
+  }
+
+  .gallery {
+    gap: 6px;
+  }
+
+  .music-player {
+    top: 10px;
+    right: 10px;
+    padding: 8px 10px;
+  }
 }
