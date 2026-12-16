@@ -36,6 +36,7 @@ Selamat ulang tahun, cintaku! 💙`,
 /* ======================================================= */
 
 const $ = s => document.querySelector(s);
+
 const audio = $('#audio');
 const video = $('#video');
 const music = $('#music');
@@ -44,9 +45,11 @@ document.querySelectorAll('[data-c]').forEach(el => {
   el.textContent = CONFIG[el.dataset.c];
 });
 
-// Musik
+// MUSIK
 function mainkan() {
-  audio.play().then(() => music.classList.add('on')).catch(() => {});
+  audio.play()
+    .then(() => music.classList.add('on'))
+    .catch(() => {});
 }
 
 function jeda() {
@@ -54,7 +57,9 @@ function jeda() {
   music.classList.remove('on');
 }
 
-music.onclick = () => audio.paused ? mainkan() : jeda();
+music.onclick = () => {
+  audio.paused ? mainkan() : jeda();
+};
 
 let lanjutMusik = false;
 
@@ -68,7 +73,7 @@ video.onpause = video.onended = () => {
   lanjutMusik = false;
 };
 
-// Pindah halaman
+// PINDAH HALAMAN
 function buka(id) {
   video.pause();
 
@@ -76,7 +81,7 @@ function buka(id) {
     p.classList.toggle('active', p.id === id);
   });
 
-  scrollTo(0,0);
+  scrollTo(0, 0);
 
   if (id === 'p2') {
     resetKue();
@@ -88,7 +93,7 @@ document.querySelectorAll('[data-go]').forEach(b => {
   b.onclick = () => buka(b.dataset.go);
 });
 
-// Login
+// LOGIN
 $('#loginForm').onsubmit = e => {
   e.preventDefault();
 
@@ -111,37 +116,36 @@ $('#loginForm').onsubmit = e => {
   f.classList.add('goyang');
 };
 
-// Penghitung hari
+// PENGHITUNG HARI
 function hitung() {
   let t = Math.max(
     0,
     Math.floor((Date.now() - new Date(CONFIG.jadian)) / 1000)
   );
 
-  $('#d').textContent = Math.floor(t/86400);
-  $('#h').textContent = Math.floor(t/3600)%24;
-  $('#m').textContent = Math.floor(t/60)%60;
-  $('#s').textContent = t%60;
+  $('#d').textContent = Math.floor(t / 86400);
+  $('#h').textContent = Math.floor(t / 3600) % 24;
+  $('#m').textContent = Math.floor(t / 60) % 60;
+  $('#s').textContent = t % 60;
 }
 
 hitung();
 setInterval(hitung, 1000);
 
-// Galeri foto
+// GALERI FOTO
 CONFIG.foto.forEach(([file, judul], i) => {
   const el = document.createElement('div');
 
   el.className = 'polaroid';
-  el.style.setProperty('--r', (i%2 ? 3 : -3) + 'deg');
-  el.innerHTML = '<div class="foto">📷</div><p></p>';
+  el.style.setProperty('--r', (i % 2 ? 3 : -3) + 'deg');
 
+  el.innerHTML = '<div class="foto">📷</div><p></p>';
   el.querySelector('p').textContent = judul;
 
   const img = new Image();
 
   img.onload = () => {
     const f = el.querySelector('.foto');
-
     f.style.backgroundImage = `url("${file}")`;
     f.textContent = '';
 
@@ -159,7 +163,7 @@ $('#lightbox').onclick = e => {
   e.currentTarget.style.display = 'none';
 };
 
-// Surat mengetik
+// SURAT MENGETIK
 $('#envelope').onclick = e => {
   e.currentTarget.style.display = 'none';
   $('#letter').style.display = 'block';
@@ -172,13 +176,12 @@ $('#envelope').onclick = e => {
 
     if (i >= huruf.length) {
       clearInterval(t);
-      $('#sign').textContent =
-        'Selamanya milikmu, ' + CONFIG.pengirim;
+      $('#sign').textContent = 'Selamanya milikmu, ' + CONFIG.pengirim;
     }
   }, 35);
 };
 
-// Kue ulang tahun
+// KUE ULANG TAHUN
 let pesta;
 
 $('#blow').onclick = () => {
@@ -202,11 +205,12 @@ function resetKue() {
   $('#toast').textContent = '';
 }
 
-// Tombol pesan kecil
+// PESAN IKON
 CONFIG.pesanIkon.forEach(([ikon, judul, pesan]) => {
   const b = document.createElement('button');
 
   b.innerHTML = '<i></i><span></span>';
+
   b.querySelector('i').textContent = ikon;
   b.querySelector('span').textContent = judul;
 
@@ -217,7 +221,7 @@ CONFIG.pesanIkon.forEach(([ikon, judul, pesan]) => {
   $('#icons').appendChild(b);
 });
 
-// Animasi latar, confetti, kembang api
+// ANIMASI LATAR
 const bg = $('#bgCanvas');
 const fx = $('#fxCanvas');
 
@@ -225,7 +229,7 @@ const bx = bg.getContext('2d');
 const c = fx.getContext('2d');
 
 function ukuran() {
-  [bg,fx].forEach(k => {
+  [bg, fx].forEach(k => {
     k.width = innerWidth;
     k.height = innerHeight;
   });
@@ -234,7 +238,7 @@ function ukuran() {
 ukuran();
 addEventListener('resize', ukuran);
 
-const acak = (a,b) => a + Math.random()*(b-a);
+const acak = (a, b) => a + Math.random() * (b - a);
 
 const hati = Array.from({length:34}, () => ({
   x: Math.random(),
@@ -254,10 +258,10 @@ const bintang = Array.from({length:90}, () => ({
 
 let partikel = [];
 
-function gambarHati(x,y,s,a) {
+function gambarHati(x, y, s, a) {
   bx.save();
-  bx.translate(x,y);
-  bx.scale(s/20,s/20);
+  bx.translate(x, y);
+  bx.scale(s/20, s/20);
   bx.globalAlpha = a;
 
   bx.fillStyle = '#2f8cff';
@@ -273,6 +277,7 @@ function gambarHati(x,y,s,a) {
   bx.restore();
 }
 
+// CONFETTI
 function confetti(n) {
   const warna = [
     '#62e0ff',
@@ -282,7 +287,7 @@ function confetti(n) {
     '#ffd978'
   ];
 
-  for (let i=0; i<n; i++) {
+  for (let i = 0; i < n; i++) {
     partikel.push({
       x: acak(0,fx.width),
       y: acak(-fx.height,0),
@@ -290,26 +295,30 @@ function confetti(n) {
       vy: acak(2,5),
       g: .01,
       s: acak(3,8),
-      w: warna[i%5],
+      w: warna[i % 5],
       umur: 260
     });
   }
 }
 
+// KEMBANG API
 function kembangApi() {
-  const x = acak(.1,.9)*fx.width;
-  const y = acak(.08,.45)*fx.height;
-  const w = Math.random()<.5 ? '#62e0ff' : '#a9c4ff';
+  const x = acak(.1,.9) * fx.width;
+  const y = acak(.08,.45) * fx.height;
 
-  for (let i=0; i<60; i++) {
-    const a = i/60*Math.PI*2;
+  const w = Math.random() < .5
+    ? '#62e0ff'
+    : '#a9c4ff';
+
+  for (let i = 0; i < 60; i++) {
+    const a = i / 60 * Math.PI * 2;
     const v = acak(1,4.5);
 
     partikel.push({
       x,
       y,
-      vx: Math.cos(a)*v,
-      vy: Math.sin(a)*v,
+      vx: Math.cos(a) * v,
+      vy: Math.sin(a) * v,
       g: .04,
       s: 3,
       w,
@@ -318,8 +327,9 @@ function kembangApi() {
   }
 }
 
+// EFEK SAAT LAYAR DISENTUH
 document.addEventListener('pointerdown', e => {
-  for (let i=0; i<10; i++) {
+  for (let i = 0; i < 10; i++) {
     partikel.push({
       x: e.clientX,
       y: e.clientY,
@@ -333,13 +343,15 @@ document.addEventListener('pointerdown', e => {
   }
 });
 
+// ANIMASI BERJALAN
 function loop(t) {
   bx.clearRect(0,0,bg.width,bg.height);
   c.clearRect(0,0,fx.width,fx.height);
 
   bintang.forEach(b => {
-    bx.globalAlpha = .35 + .35*Math.sin(t/600+b.f);
+    bx.globalAlpha = .35 + .35 * Math.sin(t/600+b.f);
     bx.fillStyle = '#cfe8ff';
+
     bx.beginPath();
     bx.arc(b.x*bg.width,b.y*bg.height,b.r,0,7);
     bx.fill();
@@ -362,7 +374,7 @@ function loop(t) {
   });
 
   partikel = partikel.filter(p =>
-    p.umur > 0 && p.y < fx.height+20
+    p.umur > 0 && p.y < fx.height + 20
   );
 
   partikel.forEach(p => {
