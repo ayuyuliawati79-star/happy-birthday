@@ -17,7 +17,7 @@ const CONFIG = {
 
   surat: `HAPPY BIRTHDAY TO MY FAVORITE BOYYYY!! 🎂💗
 
-Selamat ulang tahun, sayanggg.♡
+Selamat ulang tahun, sayangkuuu
 
 Kalau boleh berharap, aku ingin di umurmu yang sekarang, kamu lebih banyak menemukan alasan untuk tersenyum daripada alasan untuk bersedih.
 
@@ -28,8 +28,6 @@ Thank you for being you. Thank you for every little moment, every laugh, every s
 I hope this new chapter brings you closer to everything you've been dreaming of. And if life allows, I hope I can still be part of many more birthdays with you.
 
 You deserve to be loved, appreciated, and celebrated, not just today but every single day.
-
-Here's to another year of you, another year of dreams, and hopefully, another year of us.
 
 Happy birthday, my love. I love you, always.`,
 
