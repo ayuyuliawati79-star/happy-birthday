@@ -3,9 +3,9 @@
    UBAH BAGIAN INI SAJA
    ======================================================= */
 const CONFIG = {
-  nama: "Sayang",
+  nama: "onlyyou",
   pengirim: "your favorite girl",
-  sandi: "051976",
+  sandi: "0519",
   tanggalTeks: "💙 19 Desember 💙",
 
   foto: [
