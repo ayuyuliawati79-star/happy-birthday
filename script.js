@@ -37,8 +37,6 @@ const CONFIG = {
     ["foto26.jpg", ""],
     ["foto27.jpg", ""],
     ["foto28.jpg", ""],
-    ["foto29.jpg", ""],
-    ["foto30.jpg", ""],
   ],
 
   surat: `HAPPY BIRTHDAY TO MY FAVORITE BOYYYY!! 🎂💗
