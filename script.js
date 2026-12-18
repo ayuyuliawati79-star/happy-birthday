@@ -4,15 +4,15 @@
    ======================================================= */
 const CONFIG = {
   nama: "Sayang",
-  pengirim: "Aku",
+  pengirim: "your favorite girl",
   sandi: "0519",
   tanggalTeks: "💙 19 Desember 💙",
 
   foto: [
-    ["foto1.jpg", "Senyum Kita"],
-    ["foto2.jpg", "Momen Favorit"],
-    ["foto3.jpg", "Selalu Bersama"],
-    ["foto4.jpg", "Tempat Bahagiaku"]
+    ["foto1.jpg", ""],
+    ["foto2.jpg", ""],
+    ["foto3.jpg", ""],
+    ["foto4.jpg", ""]
   ],
 
   surat: `Untuk orang paling istimewa di hidupku,
