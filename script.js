@@ -3,7 +3,7 @@
    UBAH BAGIAN INI SAJA
    ======================================================= */
 const CONFIG = {
-  nama: "onlyyou",
+  nama: "Sayang",
   pengirim: "your favorite girl",
   sandi: "0519",
   tanggalTeks: "💙 19 Desember 💙",
