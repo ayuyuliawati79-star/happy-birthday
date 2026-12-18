@@ -15,13 +15,23 @@ const CONFIG = {
     ["foto4.jpg", ""]
   ],
 
-  surat: `Untuk orang paling istimewa di hidupku,
+  surat: `HAPPY BIRTHDAY TO MY FAVORITE BOYYYY!! 🎂💗
 
-Kamu membuat setiap hari terasa lebih cerah hanya dengan menjadi dirimu sendiri. Terima kasih untuk cinta, kebaikan, dan kesabaranmu.
+Selamat ulang tahun, sayanggg.♡
 
-Aku beruntung sekali punya kamu. Semoga ulang tahun ini membawa bahagia sebanyak yang sudah kamu beri untukku.
+Kalau boleh berharap, aku ingin di umurmu yang sekarang, kamu lebih banyak menemukan alasan untuk tersenyum daripada alasan untuk bersedih.
 
-Selamat ulang tahun, cintaku! 💙`,
+Aku tahu hidup nggak selalu mudah. Ada hari-hari yang melelahkan dan hal-hal yang mungkin nggak mudah buat kamu ceritakan. Tapi aku harap kamu nggak pernah kehilangan semangat untuk terus melangkah. Semoga semua impian yang selama ini kamu perjuangkan bisa satu per satu terwujud.
+
+Thank you for being you. Thank you for every little moment, every laugh, every story, and every memory we've made together.
+
+I hope this new chapter brings you closer to everything you've been dreaming of. And if life allows, I hope I can still be part of many more birthdays with you.
+
+You deserve to be loved, appreciated, and celebrated, not just today but every single day.
+
+Here's to another year of you, another year of dreams, and hopefully, another year of us.
+
+Happy birthday, my love. I love you, always.`,
 
   pesanIkon: [
     ["📖", "Cerita Kita", "Dari dua orang asing, jadi rumah satu sama lain."],
