@@ -245,7 +245,7 @@ $('#envelope').onclick = e => {
     if (i >= huruf.length) {
       clearInterval(t);
       $('#sign').textContent =
-        'Selamanya milikmu, ' + CONFIG.pengirim;
+        'With love, ' + CONFIG.pengirim;
     }
   }, 35);
 };
