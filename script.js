@@ -36,7 +36,7 @@ const CONFIG = {
     ["foto25.jpg", ""],
     ["foto26.jpg", ""],
     ["foto27.jpg", ""],
-    ["foto28.jpg", ""],
+    ["foto28.jpg", ""]
   ],
 
   surat: `HAPPY BIRTHDAY TO MY FAVORITE BOYYYY!! 🎂💗
@@ -62,10 +62,12 @@ Happy birthday, my love. I love you, always.`,
     ["💙", "Selalu", "Apa pun yang terjadi, aku di pihakmu."]
   ]
 };
-/* ======================================================= */
+
+/* =======================================================
+   JANGAN UBAH BAGIAN DI BAWAH INI
+   ======================================================= */
 
 const $ = s => document.querySelector(s);
-
 const video = $('#video');
 
 document.querySelectorAll('[data-c]').forEach(el => {
@@ -187,7 +189,32 @@ video.onended = () => {
   }
 };
 
-/* GALERI FOTO */
+/* =======================================================
+   GALERI FOTO + LIGHTBOX GESER KANAN KIRI
+   ======================================================= */
+
+let fotoAktif = 0;
+const lightbox = $('#lightbox');
+const gambarBesar = $('#lightbox img');
+
+gambarBesar.draggable = false;
+
+function tampilkanFoto() {
+  gambarBesar.src = CONFIG.foto[fotoAktif][0];
+}
+
+function fotoSelanjutnya() {
+  fotoAktif = (fotoAktif + 1) % CONFIG.foto.length;
+  tampilkanFoto();
+}
+
+function fotoSebelumnya() {
+  fotoAktif =
+    (fotoAktif - 1 + CONFIG.foto.length) % CONFIG.foto.length;
+
+  tampilkanFoto();
+}
+
 CONFIG.foto.forEach(([file, judul], i) => {
   const el = document.createElement('div');
 
@@ -213,13 +240,15 @@ CONFIG.foto.forEach(([file, judul], i) => {
     f.appendChild(img);
 
     el.onclick = () => {
-      $('#lightbox img').src = file;
-      $('#lightbox').style.display = 'flex';
+      fotoAktif = i;
+      tampilkanFoto();
+      lightbox.style.display = 'flex';
     };
   };
 
   img.onerror = () => {
-    el.querySelector('.foto').textContent = 'Foto tidak ditemukan';
+    el.querySelector('.foto').textContent =
+      'Foto tidak ditemukan';
   };
 
   img.src = file;
@@ -227,9 +256,82 @@ CONFIG.foto.forEach(([file, judul], i) => {
   $('#gallery').appendChild(el);
 });
 
-$('#lightbox').onclick = e => {
-  e.currentTarget.style.display = 'none';
+/* TUTUP FOTO */
+lightbox.onclick = e => {
+  if (e.target === lightbox) {
+    lightbox.style.display = 'none';
+  }
 };
+
+/* GESER FOTO DI HP */
+let posisiAwal = 0;
+let posisiAkhir = 0;
+
+lightbox.addEventListener('touchstart', e => {
+  posisiAwal = e.changedTouches[0].screenX;
+}, { passive: true });
+
+lightbox.addEventListener('touchend', e => {
+  posisiAkhir = e.changedTouches[0].screenX;
+
+  const jarak = posisiAwal - posisiAkhir;
+
+  if (Math.abs(jarak) < 50) return;
+
+  if (jarak > 0) {
+    fotoSelanjutnya();
+  } else {
+    fotoSebelumnya();
+  }
+}, { passive: true });
+
+/* GESER FOTO DENGAN MOUSE */
+let mouseAwal = 0;
+let sedangGeser = false;
+
+lightbox.addEventListener('mousedown', e => {
+  if (e.target === gambarBesar) {
+    mouseAwal = e.clientX;
+    sedangGeser = true;
+  }
+});
+
+lightbox.addEventListener('mouseup', e => {
+  if (!sedangGeser) return;
+
+  const jarak = mouseAwal - e.clientX;
+
+  if (Math.abs(jarak) > 50) {
+    if (jarak > 0) {
+      fotoSelanjutnya();
+    } else {
+      fotoSebelumnya();
+    }
+  }
+
+  sedangGeser = false;
+});
+
+lightbox.addEventListener('mouseleave', () => {
+  sedangGeser = false;
+});
+
+/* TOMBOL KEYBOARD */
+document.addEventListener('keydown', e => {
+  if (lightbox.style.display !== 'flex') return;
+
+  if (e.key === 'ArrowRight') {
+    fotoSelanjutnya();
+  }
+
+  if (e.key === 'ArrowLeft') {
+    fotoSebelumnya();
+  }
+
+  if (e.key === 'Escape') {
+    lightbox.style.display = 'none';
+  }
+});
 
 /* SURAT MENGETIK */
 $('#envelope').onclick = e => {
@@ -425,6 +527,7 @@ function loop(t) {
       0,
       7
     );
+
     bx.fill();
   });
 
